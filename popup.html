@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Tailor AI Pro - Otimizador de Currículo para LinkedIn</title>
+
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="css/print-resume.css" media="print">
+</head>
+<body class="dark-theme extension-popup">
+
+  <!-- Região WCAG para Leitores de Tela (NVDA / JAWS / Narrator) -->
+  <div id="sr-announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Header Acessível -->
+  <header class="pop-header no-print" role="banner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </div>
+      <div>
+        <h1>CV Tailor <span class="badge-ai">AI</span></h1>
+        <p>Agente conversacional de candidatura</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="pop-main no-print" role="main">
+
+    <section id="tab-vaga" class="pop-tab-content active" role="region" aria-label="Agente de candidatura">
+
+      <section class="career-chat" aria-label="Conversa com o agente de candidatura">
+        <div class="chat-heading">
+          <div>
+            <h2>Agente de candidatura</h2>
+            <p>Converse sobre seu currículo e compare vagas antes de gerar uma candidatura.</p>
+          </div>
+          <div class="chat-heading-actions">
+            <button id="btn-chat-settings" class="btn btn-ghost btn-xs" type="button" aria-label="Abrir configuração da IA" aria-expanded="false"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+            <button id="btn-new-conversation" class="btn btn-ghost btn-xs" type="button" aria-label="Iniciar uma nova conversa">Nova</button>
+          </div>
+        </div>
+        <div id="chat-settings-panel" class="chat-settings-panel hidden">
+          <div class="form-group-sm">
+            <label for="chat-config-provider">Modelo do agente</label>
+            <select id="chat-config-provider">
+              <optgroup label="Gemini">
+                <option value="gemini-3.7-flash">Gemini 3.7 Flash</option>
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+              </optgroup>
+              <optgroup label="OpenCode Go">
+                <option value="gpt-5.6-luna">GPT-5.6 Luna (OpenCode Go)</option>
+              </optgroup>
+              <optgroup label="Ollama Cloud">
+                <option value="gemma4:31b">Gemma 4 31B</option>
+                <option value="qwen3.5:397b">Qwen 3.5 397B</option>
+                <option value="deepseek-v4-pro:preview">DeepSeek V4 Pro Preview</option>
+                <option value="nemotron-3-ultra">Nemotron 3 Ultra</option>
+                <option value="glm-5.2">GLM 5.2</option>
+                <option value="deepseek-v4-flash:preview">DeepSeek V4 Flash Preview</option>
+                <option value="gpt-oss:120b">GPT-OSS 120B</option>
+                <option value="mistral-large-3:675b">Mistral Large 3 675B</option>
+                <option value="glm-5.1">GLM 5.1</option>
+                <option value="kimi-k2.6">Kimi K2.6</option>
+                <option value="deepseek-v4-pro:0813">DeepSeek V4 Pro 0813</option>
+                <option value="nemotron-3-nano:30b">Nemotron 3 Nano 30B</option>
+                <option value="deepseek-v4-flash:0731">DeepSeek V4 Flash 0731</option>
+                <option value="minimax-m2.7">MiniMax M2.7</option>
+                <option value="nemotron-3-super">Nemotron 3 Super</option>
+                <option value="minimax-m3">MiniMax M3</option>
+                <option value="kimi-k2.7-code">Kimi K2.7 Code</option>
+                <option value="gpt-oss:20b">GPT-OSS 20B</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group-sm" id="chat-config-key-gemini-group">
+            <label for="chat-config-api-key">Chave do Gemini</label>
+            <input type="password" id="chat-config-api-key" placeholder="Cole sua chave uma única vez" autocomplete="off">
+          </div>
+          <div class="form-group-sm hidden" id="chat-config-key-opencodego-group">
+            <label for="chat-config-api-key-opencodego">Chave da OpenCode Go</label>
+            <input type="password" id="chat-config-api-key-opencodego" placeholder="Cole sua chave uma única vez" autocomplete="off">
+          </div>
+          <div class="form-group-sm hidden" id="chat-config-key-ollamacloud-group">
+            <label for="chat-config-api-key-ollamacloud">Chave da Ollama Cloud</label>
+            <input type="password" id="chat-config-api-key-ollamacloud" placeholder="Cole sua chave uma única vez" autocomplete="off">
+          </div>
+          <button id="btn-chat-save-settings" class="btn btn-primary btn-block btn-xs" type="button">Salvar configuração</button>
+          <p id="chat-settings-status" class="chat-settings-status" role="status"></p>
+        </div>
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-atomic="false" aria-label="Mensagens da conversa"></div>
+        <div id="chat-status" class="chat-status hidden" role="status">O agente está analisando...</div>
+        <div class="chat-composer">
+          <label for="input-chat-resume-file" class="chat-attach" title="Anexar currículo PDF ou DOCX">
+            <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+            <span class="sr-only">Anexar currículo PDF ou DOCX</span>
+          </label>
+          <input type="file" id="input-chat-resume-file" class="sr-only" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <label for="chat-input" class="sr-only">Mensagem para o agente</label>
+          <textarea id="chat-input" rows="2" placeholder="Peça uma busca de vagas, ou cole o link de uma vaga já aberta em outra aba..."></textarea>
+          <button id="btn-chat-send" class="chat-send" type="button" aria-label="Enviar mensagem"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </div>
+        <p id="chat-context-summary" class="chat-context-summary"></p>
+      </section>
+
+      <!-- O currículo gerado precisa existir em algum lugar do DOM para a
+           exportação em PDF (window.print()) funcionar — mas ele fica fora
+           do fluxo visual normal. O diagnóstico, a carta e as respostas
+           Easy Apply são só texto de chat; não precisam de container. -->
+      <div class="pop-resume-paper-wrapper hidden" aria-hidden="true">
+        <div id="resume-preview" class="resume-paper" aria-label="Folha do currículo gerado"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/vendor/pdf.min.js"></script>
+  <script src="js/vendor/mammoth.browser.min.js"></script>
+  <script type="module" src="js/popup-entry.js"></script>
+</body>
+</html>

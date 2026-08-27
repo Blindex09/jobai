@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "CV Tailor AI Pro - LinkedIn & ATS",
+  "version": "1.2.0",
+  "description": "Agente conversacional que encontra vagas públicas do LinkedIn, compara aderência e gera candidaturas factuais para ATS.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "http://*.linkedin.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://opencode.ai/*",
+    "https://ollama.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CV Tailor AI Pro"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.linkedin.com/*", "http://*.linkedin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["css/print-resume.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

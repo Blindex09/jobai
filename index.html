@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otimizador de Currículo com IA | LinkedIn & ATS</title>
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/print-resume.css" media="print">
+</head>
+<body class="dark-theme">
+
+  <!-- Header Navigation -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="brand-text">
+          <h1>CV Tailor <span class="badge-ai">AI Pro</span></h1>
+          <p>Otimizador de Currículo para Vagas do LinkedIn</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="tab-vaga">
+          <i class="fa-solid fa-briefcase"></i> Otimizar Vaga
+        </button>
+        <button class="nav-btn" data-tab="tab-perfil">
+          <i class="fa-solid fa-id-card"></i> Meu Perfil Base
+        </button>
+        <button class="nav-btn" data-tab="tab-config">
+          <i class="fa-solid fa-gears"></i> Configurações da IA
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-main no-print">
+    
+    <!-- ================= TAB 1: OTIMIZAR VAGA ================= -->
+    <section id="tab-vaga" class="tab-content active">
+      <div class="grid-layout">
+        
+        <!-- Painel da Vaga (Esquerda) -->
+        <div class="card glass-card input-panel">
+          <div class="card-header">
+            <h2><i class="fa-brands fa-linkedin text-linkedin"></i> Detalhes da Vaga</h2>
+            <span class="step-badge">Passo 1</span>
+          </div>
+
+          <div class="form-group">
+            <label for="input-vaga-titulo">Cargo / Título da Vaga</label>
+            <input type="text" id="input-vaga-titulo" placeholder="Ex: Desenvolvedor Front-end Senior, Analista de Dados..." autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="input-vaga-empresa">Nome da Empresa</label>
+            <input type="text" id="input-vaga-empresa" placeholder="Ex: Tech Corp, Banco X, Startup Y..." autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="input-vaga-descricao">Descrição Completa da Vaga (Cole o texto do LinkedIn)</label>
+            <textarea id="input-vaga-descricao" rows="10" placeholder="Cole aqui os requisitos, responsabilidades e competências descritas na vaga do LinkedIn..."></textarea>
+          </div>
+
+          <div class="action-buttons">
+            <button id="btn-analisar-vaga" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-bolt"></i> Analisar & Otimizar Currículo
+            </button>
+            <button id="btn-preencher-exemplo" class="btn btn-ghost btn-sm">
+              <i class="fa-solid fa-lightbulb"></i> Usar Exemplo de Vaga
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel de Resultados (Direita) -->
+        <div class="card glass-card result-panel">
+          
+          <!-- Banner Inicial de Instrução -->
+          <div id="result-placeholder" class="empty-state">
+            <div class="empty-icon"><i class="fa-solid fa-file-signature"></i></div>
+            <h3>Cole a vaga ao lado para ver a magia acontecer!</h3>
+            <p>O CV Tailor AI analisará a descrição da vaga, calculará a nota de compatibilidade ATS, extrairá palavras-chave essenciais e gerará uma versão perfeita do seu currículo.</p>
+          </div>
+
+          <!-- Loading Indicator -->
+          <div id="result-loading" class="loading-state hidden">
+            <div class="spinner"></div>
+            <h3 id="loading-text">Analisando vaga e reescrevendo experiências com IA...</h3>
+            <p class="loading-subtext">Compatibilizando competências com filtros automatizados ATS</p>
+          </div>
+
+          <!-- Conteúdo Gerado -->
+          <div id="result-content" class="generated-results hidden">
+            
+            <!-- Dashboard de Compatibilidade ATS -->
+            <div class="ats-score-card">
+              <div class="score-circle-container">
+                <svg class="score-ring" viewBox="0 0 120 120">
+                  <circle class="score-ring-bg" cx="60" cy="60" r="50"></circle>
+                  <circle id="score-ring-fill" class="score-ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+                </svg>
+                <div class="score-text">
+                  <span id="score-number">0</span><span class="percent">%</span>
+                  <small>Score ATS</small>
+                </div>
+              </div>
+              
+              <div class="score-details">
+                <h3 id="score-verdict">Boa Compatibilidade</h3>
+                <p id="score-summary">Seu perfil atende aos principais requisitos da vaga. Ajustamos o resumo e os destaques para otimizar o resultado nos robôs de triagem.</p>
+                <div id="missing-keywords-container" class="keywords-list">
+                  <!-- Badges das palavras-chave geradas via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-abas de Resultado -->
+            <div class="sub-tabs">
+              <button class="sub-tab-btn active" data-subtab="subtab-cv">
+                <i class="fa-solid fa-file-pdf"></i> Currículo Otimizado
+              </button>
+              <button class="sub-tab-btn" data-subtab="subtab-carta">
+                <i class="fa-solid fa-envelope-open-text"></i> Carta de Apresentação
+              </button>
+              <button class="sub-tab-btn" data-subtab="subtab-perguntas">
+                <i class="fa-solid fa-circle-question"></i> Respostas do Easy Apply
+              </button>
+            </div>
+
+            <!-- Conteúdo da Sub-Aba 1: Visualização do Currículo -->
+            <div id="subtab-cv" class="subtab-content active">
+              <div class="cv-toolbar">
+                <span class="preview-tag"><i class="fa-solid fa-eye"></i> Pré-visualização do PDF</span>
+                <div class="toolbar-actions">
+                  <button id="btn-copiar-cv" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-copy"></i> Copiar Texto
+                  </button>
+                  <button id="btn-exportar-pdf" class="btn btn-success btn-sm">
+                    <i class="fa-solid fa-download"></i> Baixar PDF
+                  </button>
+                </div>
+              </div>
+
+              <!-- Container da Folha do Currículo Imprimível -->
+              <div class="resume-paper-wrapper">
+                <div id="resume-preview" class="resume-paper">
+                  <!-- Renderizado via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Conteúdo da Sub-Aba 2: Carta de Apresentação -->
+            <div id="subtab-carta" class="subtab-content">
+              <div class="cv-toolbar">
+                <span>Carta Personalizada para o Recrutador</span>
+                <button id="btn-copiar-carta" class="btn btn-secondary btn-sm">
+                  <i class="fa-solid fa-copy"></i> Copiar Carta
+                </button>
+              </div>
+              <div class="text-box-wrapper">
+                <textarea id="output-carta" rows="14" readonly></textarea>
+              </div>
+            </div>
+
+            <!-- Conteúdo da Sub-Aba 3: Perguntas do Easy Apply -->
+            <div id="subtab-perguntas" class="subtab-content">
+              <div class="cv-toolbar">
+                <span>Sugestões de Respostas Rápidas</span>
+              </div>
+              <div id="output-perguntas" class="qa-container">
+                <!-- Renderizado via JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: MEU PERFIL BASE ================= -->
+    <section id="tab-perfil" class="tab-content">
+      <div class="card glass-card max-width-container">
+        <div class="card-header">
+          <div>
+            <h2><i class="fa-solid fa-user-gear text-primary"></i> Seu Perfil de Carreira (Base)</h2>
+            <p class="subtitle">Cadastre seus dados uma única vez. A IA usará estas informações para adaptar a cada vaga.</p>
+          </div>
+          <button id="btn-salvar-perfil" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i> Salvar Perfil
+          </button>
+        </div>
+
+        <form id="form-perfil-base" class="profile-form">
+          <!-- Dados Pessoais -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-address-card"></i> Dados Pessoais & Contato</h3>
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="prof-nome">Nome Completo</label>
+                <input type="text" id="prof-nome" placeholder="Seu Nome Completo">
+              </div>
+              <div class="form-group col-6">
+                <label for="prof-titulo">Título Profissional Atual / Objetivo</label>
+                <input type="text" id="prof-titulo" placeholder="Ex: Engenheiro de Software | Analista Financeiro | UX Designer">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-4">
+                <label for="prof-email">E-mail</label>
+                <input type="email" id="prof-email" placeholder="seuemail@exemplo.com">
+              </div>
+              <div class="form-group col-4">
+                <label for="prof-telefone">Telefone / WhatsApp</label>
+                <input type="text" id="prof-telefone" placeholder="(11) 99999-9999">
+              </div>
+              <div class="form-group col-4">
+                <label for="prof-cidade">Cidade / Estado / Modelo</label>
+                <input type="text" id="prof-cidade" placeholder="São Paulo, SP - Presencial / Remoto">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="prof-linkedin">Link do LinkedIn</label>
+                <input type="text" id="prof-linkedin" placeholder="linkedin.com/in/seu-perfil">
+              </div>
+              <div class="form-group col-6">
+                <label for="prof-github">Portfólio / GitHub / Website</label>
+                <input type="text" id="prof-github" placeholder="github.com/seu-usuario ou portfólio">
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumo Profissional -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-align-left"></i> Resumo Profissional Base</h3>
+            <div class="form-group">
+              <textarea id="prof-resumo" rows="4" placeholder="Escreva uma breve síntese da sua trajetória, principais realizações e anos de experiência..."></textarea>
+            </div>
+          </div>
+
+          <!-- Experiências Profissionais -->
+          <div class="form-section">
+            <div class="section-header-inline">
+              <h3><i class="fa-solid fa-building-user"></i> Experiências Profissionais</h3>
+              <button type="button" id="btn-add-exp" class="btn btn-ghost btn-sm">
+                <i class="fa-solid fa-plus"></i> Adicionar Experiência
+              </button>
+            </div>
+            <div id="experiencias-container" class="dynamic-list">
+              <!-- Experiências renderizadas via JS -->
+            </div>
+          </div>
+
+          <!-- Habilidades / Competências -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-key"></i> Principais Habilidades & Competências</h3>
+            <div class="form-group">
+              <label for="prof-habilidades">Separe as habilidades por vírgula</label>
+              <textarea id="prof-habilidades" rows="3" placeholder="Ex: JavaScript, React, Node.js, Python, SQL, Gestão de Projetos, Comunicação Assertiva, Metodologias Ágeis, Scrum..."></textarea>
+            </div>
+          </div>
+
+          <!-- Formação Acadêmica & Idiomas -->
+          <div class="form-section">
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="prof-educacao">Formação Acadêmica & Cursos</label>
+                <textarea id="prof-educacao" rows="4" placeholder="Ex: Bacharelado em Ciência da Computação - USP (2018-2022)&#10;Pós-Graduação em Gestão de Projetos - FGV"></textarea>
+              </div>
+              <div class="form-group col-6">
+                <label for="prof-idiomas">Idiomas & Certificações</label>
+                <textarea id="prof-idiomas" rows="4" placeholder="Ex: Português (Nativo)&#10;Inglês (Avançado/Fluente)&#10;Certificação AWS Cloud Practitioner"></textarea>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CONFIGURAÇÕES DA IA ================= -->
+    <section id="tab-config" class="tab-content">
+      <div class="card glass-card max-width-container">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-robot text-accent"></i> Configuração do Provedor de IA</h2>
+        </div>
+
+        <div class="config-body">
+          <p class="description-text">
+            O aplicativo possui um <strong>módulo inteligente integrado</strong> que funciona mesmo sem chave de API. No entanto, para obter reescritas de texto hiper-personalizadas de nível avançado, você pode conectar gratuitamente a sua própria chave do <strong>Google Gemini</strong>.
+          </p>
+
+          <div class="form-group">
+            <label for="config-provider">Provedor de IA Preferido</label>
+            <select id="config-provider" class="form-control">
+              <option value="gemini">Google Gemini (Recomendado - Gratuito)</option>
+              <option value="openai">OpenAI (GPT-4o / GPT-3.5)</option>
+              <option value="offline">Modo Integrado Sem Chave (Algoritmo Local)</option>
+            </select>
+          </div>
+
+          <div id="key-gemini-group" class="form-group">
+            <label for="config-api-key-gemini">Chave da API do Gemini (API Key)</label>
+            <input type="password" id="config-api-key-gemini" placeholder="AIzaSy...">
+            <small class="help-text">
+              Obtenha sua chave gratuita em 2 cliques no <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Seus dados ficam salvos apenas no seu próprio navegador.
+            </small>
+          </div>
+
+          <div id="key-openai-group" class="form-group hidden">
+            <label for="config-api-key-openai">Chave da API da OpenAI</label>
+            <input type="password" id="config-api-key-openai" placeholder="sk-...">
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-salvar-config" class="btn btn-primary">
+              <i class="fa-solid fa-check"></i> Salvar Configurações
+            </button>
+            <button id="btn-testar-ia" class="btn btn-ghost">
+              <i class="fa-solid fa-vial"></i> Testar Conexão com IA
+            </button>
+          </div>
+
+          <div id="config-status-msg" class="status-msg hidden"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notificação Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/index-entry.js"></script>
+
+</body>
+</html>
